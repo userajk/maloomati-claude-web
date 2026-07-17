@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors - Maloomati Design System */
+  --color-surface: #f0fcf6;
+  --color-surface-dim: #d0ddd6;
+  --color-surface-bright: #f0fcf6;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #eaf7f0;
+  --color-surface-container: #e4f1ea;
+  --color-surface-container-high: #dfebe5;
+  --color-surface-container-highest: #d9e5df;
+  --color-on-surface: #131e1a;
+  --color-on-surface-variant: #414845;
+  --color-inverse-surface: #28332f;
+  --color-inverse-on-surface: #e7f4ed;
+  --color-outline: #717975;
+  --color-outline-variant: #c0c8c4;
+  --color-surface-tint: #3f665a;
+  --color-primary: #002920;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #173f35;
+  --color-on-primary-container: #82aa9d;
+  --color-inverse-primary: #a6cfc1;
+  --color-secondary: #0f6a60;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #a0eee2;
+  --color-on-secondary-container: #176e65;
+  --color-tertiary: #321f00;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #4e3300;
+  --color-on-tertiary-container: #d1972f;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-primary-fixed: #c1ecdd;
+  --color-primary-fixed-dim: #a6cfc1;
+  --color-secondary-fixed: #a3f1e4;
+  --color-secondary-fixed-dim: #87d4c8;
+  --color-tertiary-fixed: #ffdeae;
+  --color-tertiary-fixed-dim: #fabb51;
+  --color-background: #f0fcf6;
+  --color-on-background: #131e1a;
+  --color-surface-variant: #d9e5df;
+  --color-warm-bg: #F7F4EC;
+  --color-warm-border: #E5E0D5;
+  --color-brand-green: #173F35;
+  --color-brand-teal: #287A70;
+  --color-brand-amber: #D49A32;
+
+  /* Typography */
+  --font-nastaliq: 'Noto Nastaliq Urdu', serif;
+  --font-naskh: 'Noto Naskh Arabic', sans-serif;
+
+  /* Spacing */
+  --spacing-container-max: 1280px;
+  --spacing-gutter: 1.5rem;
+  --spacing-margin-mobile: 1rem;
+  --spacing-margin-desktop: 2.5rem;
+
+  /* Border radius */
+  --radius-sm: 0.25rem;
+  --radius-DEFAULT: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-naskh);
+  color: var(--color-on-surface);
+  background: var(--color-warm-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.font-nastaliq {
+  font-family: var(--font-nastaliq);
+}
+
+.font-naskh {
+  font-family: var(--font-naskh);
+}
+
+/* Card styles */
+.card-base {
+  background: #ffffff;
+  border: 1px solid var(--color-warm-border);
+  border-radius: 1rem;
+  box-shadow: 0px 4px 12px rgba(29, 40, 36, 0.05);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.card-base:hover {
+  box-shadow: 0px 8px 24px rgba(29, 40, 36, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-warm-border);
+}
+
+/* Button styles */
+.btn-primary {
+  background-color: var(--color-brand-green);
+  color: var(--color-warm-bg);
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-family: var(--font-naskh);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(23, 63, 53, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-surface-tint);
+  box-shadow: 0 4px 16px rgba(23, 63, 53, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-brand-teal);
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-family: var(--font-naskh);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 2px solid var(--color-brand-teal);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-brand-teal);
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Chip */
+.chip {
+  background: var(--color-surface-container-high);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chip:hover {
+  background: var(--color-primary-fixed);
+  color: var(--color-primary);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-delay-100 { animation-delay: 0.1s; }
+.animate-delay-200 { animation-delay: 0.2s; }
+.animate-delay-300 { animation-delay: 0.3s; }
+.animate-delay-400 { animation-delay: 0.4s; }
+
+/* Material Icons */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-outlined.filled {
+  font-variation-settings: 'FILL' 1;
+}
+
+/* Responsive grid helpers */
+@media (min-width: 1024px) {
+  .lg-grid-2 {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .lg-order-1 {
+    order: 1 !important;
+  }
+  .lg-order-2 {
+    order: 2 !important;
+  }
+}
+
+@media (min-width: 768px) {
+  body {
+    --spacing-margin-mobile: var(--spacing-margin-desktop);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-warm-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-outline-variant); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-outline); }
+
+/* WP Content Styles */
+.wp-content h1, .wp-content h2, .wp-content h3, .wp-content h4 {
+  font-family: var(--font-nastaliq);
+  color: var(--color-primary);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+.wp-content h1 { font-size: 2rem; line-height: 4rem; }
+.wp-content h2 { font-size: 1.5rem; line-height: 3rem; }
+.wp-content h3 { font-size: 1.25rem; line-height: 2.5rem; }
+.wp-content p { margin-bottom: 1rem; line-height: 2rem; }
+.wp-content ul, .wp-content ol { padding-right: 1.5rem; margin-bottom: 1rem; }
+.wp-content li { margin-bottom: 0.5rem; line-height: 2rem; }
+.wp-content img { max-width: 100%; height: auto; border-radius: 0.75rem; margin: 1.5rem 0; }
+.wp-content a { color: var(--color-brand-teal); text-decoration: underline; }
+.wp-content blockquote {
+  border-right: 4px solid var(--color-brand-teal);
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  background: var(--color-surface-container-low);
+  border-radius: 0.5rem;
+}

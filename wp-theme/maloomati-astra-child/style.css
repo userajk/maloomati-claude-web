@@ -1,0 +1,267 @@
+/*
+Theme Name: Maloomati Astra Child
+Theme URI: https://maloomati.com
+Description: Astra child theme for Maloomati - Urdu digital and technical skills platform
+Author: Maloomati Team
+Author URI: https://maloomati.com
+Template: astra
+Version: 1.0.0
+License: GNU General Public License v2 or later
+Text Domain: maloomati-astra-child
+*/
+
+:root {
+  --m-primary: #002920;
+  --m-primary-container: #173F35;
+  --m-secondary: #0f6a60;
+  --m-brand-teal: #287A70;
+  --m-brand-amber: #D49A32;
+  --m-warm-bg: #F7F4EC;
+  --m-warm-border: #E5E0D5;
+  --m-on-surface: #131e1a;
+  --m-on-surface-variant: #414845;
+  --m-surface-container: #e4f1ea;
+  --m-surface-container-low: #eaf7f0;
+  --m-outline-variant: #c0c8c4;
+  --m-secondary-container: #a0eee2;
+  --m-on-primary-container: #82aa9d;
+  --m-tertiary-fixed-dim: #fabb51;
+  --m-secondary-fixed-dim: #87d4c8;
+}
+
+body {
+  font-family: 'Noto Naskh Arabic', 'Noto Sans Arabic', sans-serif;
+  background-color: var(--m-warm-bg);
+  color: var(--m-on-surface);
+  direction: rtl;
+}
+
+h1, h2, h3, .entry-title, .page-title, .site-title {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  color: var(--m-primary);
+}
+
+h1, .entry-title { font-size: 2rem; line-height: 4rem; font-weight: 700; }
+h2 { font-size: 1.5rem; line-height: 3rem; font-weight: 600; }
+h3 { font-size: 1.25rem; line-height: 2.5rem; font-weight: 700; }
+
+p, li, td, th, label, input, textarea, select {
+  font-family: 'Noto Naskh Arabic', sans-serif;
+  line-height: 2rem;
+}
+
+a { color: var(--m-brand-teal); }
+a:hover { color: var(--m-primary); }
+
+.ast-article-post,
+.ast-separate-container .ast-article-single,
+.ast-separate-container .ast-article-post {
+  background: #ffffff;
+  border: 1px solid var(--m-warm-border);
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(29, 40, 36, 0.05);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.ast-article-post:hover {
+  box-shadow: 0 8px 24px rgba(29, 40, 36, 0.08);
+  transform: translateY(-2px);
+}
+
+.ast-separate-container .ast-article-post {
+  margin-bottom: 2rem;
+  padding: 0;
+}
+
+.ast-separate-container .ast-article-post .ast-post-format- {
+  padding: 1.5rem;
+}
+
+.post-thumb-img-content img,
+.ast-blog-featured-section img {
+  border-radius: 0.75rem 0.75rem 0 0;
+  width: 100%;
+  height: 14rem;
+  object-fit: cover;
+}
+
+.ast-separate-container .ast-article-single {
+  padding: 2.5rem;
+}
+
+.ast-separate-container .ast-article-single .entry-header {
+  margin-bottom: 2rem;
+}
+
+.entry-meta, .entry-meta * {
+  font-family: 'Noto Naskh Arabic', sans-serif;
+  color: var(--m-on-surface-variant);
+  font-size: 0.875rem;
+}
+
+.cat-links a, .tags-links a {
+  background: var(--m-surface-container);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  color: var(--m-on-surface-variant);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.cat-links a:hover, .tags-links a:hover {
+  background: var(--m-secondary-container);
+  color: var(--m-brand-teal);
+}
+
+blockquote {
+  border-right: 4px solid var(--m-brand-teal);
+  border-left: none;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  background: var(--m-surface-container-low);
+  border-radius: 0.5rem;
+  font-style: normal;
+}
+
+.ast-button, .menu-toggle, button, input[type="submit"], .ast-custom-button {
+  background-color: var(--m-primary-container);
+  color: var(--m-warm-bg);
+  border-radius: 9999px;
+  padding: 0.75rem 2rem;
+  border: none;
+  font-family: 'Noto Naskh Arabic', sans-serif;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.ast-button:hover, button:hover, input[type="submit"]:hover {
+  background-color: var(--m-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(23, 63, 53, 0.3);
+}
+
+input[type="text"], input[type="email"], input[type="url"], input[type="search"], textarea, select {
+  border: 1px solid var(--m-outline-variant);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-family: 'Noto Naskh Arabic', sans-serif;
+  direction: rtl;
+  background: #ffffff;
+  transition: border-color 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--m-brand-teal);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(40, 122, 112, 0.15);
+}
+
+.widget {
+  background: #ffffff;
+  border: 1px solid var(--m-warm-border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 12px rgba(29, 40, 36, 0.05);
+}
+
+.widget-title {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  color: var(--m-primary);
+  font-size: 1.25rem;
+  border-bottom: 2px solid var(--m-brand-teal);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.ast-pagination .page-numbers {
+  background: #ffffff;
+  border: 1px solid var(--m-warm-border);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  color: var(--m-on-surface);
+}
+
+.ast-pagination .page-numbers.current {
+  background: var(--m-primary-container);
+  color: #ffffff;
+  border-color: var(--m-primary-container);
+}
+
+.comment-body {
+  background: #ffffff;
+  border: 1px solid var(--m-warm-border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.ast-read-more-container a, a.more-link {
+  color: var(--m-brand-teal);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ast-read-more-container a:hover, a.more-link:hover {
+  color: var(--m-primary);
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--m-warm-bg); }
+::-webkit-scrollbar-thumb { background: var(--m-outline-variant); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #717975; }
+
+.entry-content img {
+  border-radius: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.entry-content table {
+  border-collapse: collapse;
+  width: 100%;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.entry-content th {
+  background: var(--m-primary-container);
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+}
+
+.entry-content td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--m-warm-border);
+}
+
+.entry-content code {
+  background: var(--m-surface-container);
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.9em;
+  direction: ltr;
+  text-align: left;
+}
+
+.entry-content pre {
+  background: var(--m-primary-container);
+  color: var(--m-on-primary-container);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+}
+
+.ast-breadcrumbs {
+  font-family: 'Noto Naskh Arabic', sans-serif;
+  font-size: 0.875rem;
+  color: var(--m-on-surface-variant);
+}
+
+.ast-breadcrumbs a {
+  color: var(--m-brand-teal);
+  text-decoration: none;
+}

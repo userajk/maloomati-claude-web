@@ -1,0 +1,12 @@
+# Maloomati — robots.txt (frontend)
+# Allow all well-behaved crawlers to index public content.
+User-agent: *
+Allow: /
+
+# Keep crawl budget on real content — block thin/utility routes.
+Disallow: /login
+Disallow: /search
+Disallow: /*?s=
+
+# Sitemap
+Sitemap: https://maloomati.com/sitemap.xml

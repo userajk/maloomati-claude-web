@@ -1,0 +1,4 @@
+# SPA fallback — serve index.html for client-side routes so deep links
+# (e.g. /blog/slug) don't return hard 404s to crawlers.
+# Static assets are matched first by the host and served directly.
+/*    /index.html   200

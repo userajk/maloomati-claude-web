@@ -158,10 +158,14 @@ export default function Footer() {
               ))}
             </ul>
             <div className="flex gap-4 mt-4">
-              <a href="#" style={{ ...linkStyle, display: 'inline' }}>
+              <Link to="/contact" aria-label="رابطہ کریں" style={{ ...linkStyle, display: 'inline' }}>
                 <Icon name="share" />
-              </a>
-              <a href="#" style={{ ...linkStyle, display: 'inline' }}>
+              </Link>
+              <a
+                href="mailto:info@maloomati.com"
+                aria-label="ای میل بھیجیں"
+                style={{ ...linkStyle, display: 'inline' }}
+              >
                 <Icon name="mail" />
               </a>
             </div>

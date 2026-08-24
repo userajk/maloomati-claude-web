@@ -1,6 +1,11 @@
 import { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import { getPage } from '../lib/wp-api'
+import Seo from '../components/Seo'
+
+function stripHtml(html) {
+  return (html || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()
+}
 
 export default function GenericPage() {
   const { slug } = useParams()
@@ -34,9 +39,13 @@ export default function GenericPage() {
   if (!page)
     return (
       <div style={{ padding: '4rem', textAlign: 'center' }}>
+        <Seo title="صفحہ نہیں ملا" description="مطلوبہ صفحہ دستیاب نہیں ہے۔" robots="noindex, follow" />
         <p className="font-naskh" style={{ color: 'var(--color-error)' }}>صفحہ نہیں ملا</p>
       </div>
     )
+
+  const pageTitle = stripHtml(page.title?.rendered) || slug.replace(/-/g, ' ')
+  const pageDesc = stripHtml(page.excerpt?.rendered) || stripHtml(page.content?.rendered)
 
   return (
     <article
@@ -46,6 +55,7 @@ export default function GenericPage() {
         padding: '3rem var(--spacing-margin-mobile)',
       }}
     >
+      <Seo title={pageTitle} description={pageDesc} path={`/page/${slug}`} />
       <h1
         className="font-nastaliq"
         style={{

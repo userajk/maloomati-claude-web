@@ -1,6 +1,12 @@
 import { useState, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { getPage } from '../lib/wp-api'
+import Seo from '../components/Seo'
+
+const legalMeta = {
+  '/privacy-policy': 'معلوماتی کی رازداری پالیسی — ہم آپ کی ذاتی معلومات کیسے جمع، استعمال اور محفوظ رکھتے ہیں۔',
+  '/terms': 'معلوماتی پلیٹ فارم استعمال کرنے کی شرائط و ضوابط اور صارف کی ذمہ داریاں۔',
+}
 
 const fallbackContent = {
   '/privacy-policy': {
@@ -57,6 +63,11 @@ export default function LegalPage() {
         padding: '3rem var(--spacing-margin-mobile)',
       }}
     >
+      <Seo
+        title={content.title?.replace(/<[^>]*>/g, '')}
+        description={legalMeta[location.pathname] || content.title?.replace(/<[^>]*>/g, '')}
+        path={location.pathname}
+      />
       <h1
         className="font-nastaliq"
         style={{

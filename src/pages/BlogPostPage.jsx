@@ -2,6 +2,11 @@ import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { getPost, getFeaturedImage, getAuthor, getPostCategories, getPostTags, formatDate, estimateReadTime } from '../lib/wp-api'
 import Icon from '../components/Icon'
+import Seo, { SITE_URL, SITE_NAME } from '../components/Seo'
+
+function stripHtml(html) {
+  return (html || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()
+}
 
 export default function BlogPostPage() {
   const { slug } = useParams()
@@ -65,6 +70,7 @@ export default function BlogPostPage() {
   if (!post)
     return (
       <div style={{ padding: '6rem 0', textAlign: 'center' }}>
+        <Seo title="پوسٹ نہیں ملی" description="مطلوبہ مضمون دستیاب نہیں ہے۔" robots="noindex, follow" />
         <Icon name="error" size="3rem" style={{ color: 'var(--color-error)', marginBottom: '1rem' }} />
         <p className="font-naskh" style={{ color: 'var(--color-error)', fontSize: '1.25rem' }}>پوسٹ نہیں ملی</p>
         <Link to="/blog" className="btn-primary font-naskh" style={{ display: 'inline-block', marginTop: '1.5rem', textDecoration: 'none' }}>
@@ -79,8 +85,37 @@ export default function BlogPostPage() {
   const tags = getPostTags(post)
   const readTime = estimateReadTime(post.content?.rendered)
 
+  const plainTitle = stripHtml(post.title?.rendered) || 'مضمون'
+  const postDesc = stripHtml(post.excerpt?.rendered) || stripHtml(post.content?.rendered)
+  const canonicalPath = `/blog/${slug}`
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: plainTitle,
+    description: postDesc.slice(0, 200),
+    inLanguage: 'ur',
+    datePublished: post.date,
+    dateModified: post.modified || post.date,
+    author: { '@type': 'Person', name: author?.name || SITE_NAME },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png` },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${canonicalPath}` },
+    ...(featuredImg ? { image: featuredImg } : {}),
+  }
+
   return (
     <>
+      <Seo
+        title={plainTitle}
+        description={postDesc}
+        path={canonicalPath}
+        type="article"
+        image={featuredImg || undefined}
+        jsonLd={articleJsonLd}
+      />
       {/* Hero Banner */}
       {featuredImg && (
         <div

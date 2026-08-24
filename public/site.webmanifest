@@ -1,0 +1,19 @@
+{
+  "name": "معلوماتی - ڈیجیٹل اور فنی ہنر سیکھنے کا اردو پلیٹ فارم",
+  "short_name": "معلوماتی",
+  "description": "ڈیجیٹل اور فنی ہنر آسان اردو میں سیکھیں",
+  "lang": "ur",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F4EC",
+  "theme_color": "#173F35",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

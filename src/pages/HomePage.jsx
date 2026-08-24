@@ -1,8 +1,40 @@
 import { useState } from 'react'
 import Icon from '../components/Icon'
-import heroImg from '../assets/hero-main.png'
-import digitalImg from '../assets/digital-skills.png'
-import technicalImg from '../assets/technical-skills.png'
+import Seo, { SITE_URL, SITE_NAME } from '../components/Seo'
+import heroImg from '../assets/hero-main.webp'
+import digitalImg from '../assets/digital-skills.webp'
+import technicalImg from '../assets/technical-skills.webp'
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'EducationalOrganization',
+      '@id': `${SITE_URL}/#organization`,
+      name: `${SITE_NAME} - Maloomati`,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/icon-512.png`,
+      description: 'ڈیجیٹل اور فنی ہنر سیکھنے کا اردو پلیٹ فارم',
+      inLanguage: 'ur',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      inLanguage: 'ur',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${SITE_URL}/blog?search={search_term_string}`,
+        },
+        'query-input': 'required name=search_term_string',
+      },
+    },
+  ],
+}
 
 const trustItems = [
   { icon: 'language', label: 'آسان اردو میں رہنمائی' },
@@ -29,13 +61,21 @@ export default function HomePage() {
   const toggleChip = (label) => {
     setSelectedChips((prev) => {
       const next = new Set(prev)
-      next.has(label) ? next.delete(label) : next.add(label)
+      if (next.has(label)) next.delete(label)
+      else next.add(label)
       return next
     })
   }
 
   return (
     <>
+      <Seo
+        title="آج کا ہنر، کل کا بہتر روزگار"
+        description="گھر بیٹھے آن لائن کام سے لے کر عملی فنی پیشوں تک — فری لانسنگ، گرافک ڈیزائن، سولر ٹیکنیشن اور مزید ہنر آسان اردو میں سیکھیں۔"
+        path="/"
+        type="website"
+        jsonLd={homeJsonLd}
+      />
       {/* Hero Section */}
       <section
         style={{
@@ -58,6 +98,10 @@ export default function HomePage() {
               src={heroImg}
               alt="معلوماتی - ڈیجیٹل اور فنی ہنر"
               className="animate-float"
+              width="512"
+              height="512"
+              fetchpriority="high"
+              decoding="async"
               style={{
                 width: '100%',
                 maxWidth: '32rem',
@@ -374,6 +418,10 @@ export default function HomePage() {
             <img
               src={digitalImg}
               alt="ڈیجیٹل ہنر"
+              loading="lazy"
+              decoding="async"
+              width="400"
+              height="192"
               style={{
                 width: '100%',
                 height: '12rem',
@@ -442,6 +490,10 @@ export default function HomePage() {
             <img
               src={technicalImg}
               alt="فنی ہنر"
+              loading="lazy"
+              decoding="async"
+              width="400"
+              height="192"
               style={{
                 width: '100%',
                 height: '12rem',

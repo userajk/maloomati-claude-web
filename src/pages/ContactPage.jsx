@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Icon from '../components/Icon'
+import Seo from '../components/Seo'
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
@@ -39,6 +40,11 @@ export default function ContactPage() {
         padding: '3rem var(--spacing-margin-mobile)',
       }}
     >
+      <Seo
+        title="رابطہ کریں"
+        description="معلوماتی سے رابطہ کریں۔ اپنے سوالات، تجاویز یا رہنمائی کے لیے ای میل یا واٹس ایپ پر ہم سے جڑیں۔"
+        path="/contact"
+      />
       <h1
         className="font-nastaliq"
         style={{

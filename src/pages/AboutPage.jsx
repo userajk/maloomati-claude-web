@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { getPage } from '../lib/wp-api'
 import Icon from '../components/Icon'
+import Seo from '../components/Seo'
 
 const features = [
   { icon: 'language', title: 'مکمل اردو', desc: 'تمام مواد آسان اردو زبان میں' },
@@ -26,6 +27,11 @@ export default function AboutPage() {
         padding: '3rem var(--spacing-margin-mobile)',
       }}
     >
+      <Seo
+        title="ہمارے بارے میں"
+        description="معلوماتی پاکستان کا اردو ہنر سیکھنے کا پلیٹ فارم ہے جو ڈیجیٹل اور فنی شعبوں میں معیاری، مرحلہ وار تعلیم فراہم کرتا ہے۔"
+        path="/about"
+      />
       <h1
         className="font-nastaliq"
         style={{

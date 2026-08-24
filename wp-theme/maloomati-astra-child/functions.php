@@ -29,18 +29,44 @@ add_action('wp_enqueue_scripts', function() {
     );
 });
 
-// JSON-LD Schema: Organization (front page)
+// JSON-LD Schema: Organization + WebSite (front page)
 add_action('wp_head', function() {
     if (is_front_page()) {
-        $schema = [
+        $logo = get_site_icon_url(512);
+        if (!$logo) {
+            $logo = get_stylesheet_directory_uri() . '/assets/icon-512.png';
+        }
+
+        $org = [
             '@context' => 'https://schema.org',
             '@type' => 'EducationalOrganization',
+            '@id' => home_url('/#organization'),
             'name' => html_entity_decode('معلوماتی - Maloomati'),
             'url' => home_url('/'),
+            'logo' => $logo,
             'description' => html_entity_decode('ڈیجیٹل اور فنی ہنر سیکھنے کا اردو پلیٹ فارم'),
             'inLanguage' => 'ur',
         ];
-        echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
+        echo '<script type="application/ld+json">' . wp_json_encode($org, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
+
+        $website = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebSite',
+            '@id' => home_url('/#website'),
+            'name' => html_entity_decode('معلوماتی'),
+            'url' => home_url('/'),
+            'inLanguage' => 'ur',
+            'publisher' => ['@id' => home_url('/#organization')],
+            'potentialAction' => [
+                '@type' => 'SearchAction',
+                'target' => [
+                    '@type' => 'EntryPoint',
+                    'urlTemplate' => home_url('/?s={search_term_string}'),
+                ],
+                'query-input' => 'required name=search_term_string',
+            ],
+        ];
+        echo '<script type="application/ld+json">' . wp_json_encode($website, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
     }
 });
 
@@ -61,14 +87,21 @@ add_action('wp_head', function() {
                 '@type' => 'Organization',
                 'name' => html_entity_decode('معلوماتی'),
                 'url' => home_url('/'),
+                'logo' => [
+                    '@type' => 'ImageObject',
+                    'url' => get_site_icon_url(512) ?: (get_stylesheet_directory_uri() . '/assets/icon-512.png'),
+                ],
             ],
             'inLanguage' => 'ur',
             'mainEntityOfPage' => get_permalink(),
         ];
-        $thumb = get_the_post_thumbnail_url(get_the_ID(), 'full');
-        if ($thumb) {
-            $schema['image'] = $thumb;
+        $excerpt = has_excerpt() ? get_the_excerpt() : wp_trim_words(wp_strip_all_tags(get_the_content()), 30, '');
+        if ($excerpt) {
+            $schema['description'] = html_entity_decode($excerpt);
         }
+        $thumb = get_the_post_thumbnail_url(get_the_ID(), 'full');
+        // Google requires an image for Article rich results; fall back to the site logo.
+        $schema['image'] = $thumb ?: (get_site_icon_url(512) ?: (get_stylesheet_directory_uri() . '/assets/icon-512.png'));
         echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
     }
 });
@@ -146,6 +179,70 @@ add_action('wp_head', function() {
     }
 });
 
+// Meta description (length-controlled, ~155 chars) — avoids "description too long"
+add_action('wp_head', function() {
+    $desc = '';
+
+    if (is_front_page()) {
+        $desc = 'معلوماتی پر ڈیجیٹل اور فنی ہنر آسان اردو میں، مرحلہ وار اسباق کے ساتھ سیکھیں۔ فری لانسنگ، گرافک ڈیزائن، سولر ٹیکنیشن اور مزید۔';
+    } elseif (is_singular()) {
+        if (has_excerpt()) {
+            $desc = get_the_excerpt();
+        } else {
+            $desc = wp_trim_words(wp_strip_all_tags(get_the_content()), 30, '');
+        }
+    } elseif (is_category() || is_tag() || is_tax()) {
+        $desc = wp_strip_all_tags(term_description());
+        if (!$desc) {
+            $desc = single_term_title('', false) . ' — ' . get_bloginfo('name');
+        }
+    } elseif (is_search()) {
+        $desc = get_bloginfo('name');
+    }
+
+    $desc = trim(preg_replace('/\s+/u', ' ', html_entity_decode(wp_strip_all_tags($desc))));
+    if ($desc === '') {
+        return;
+    }
+    // Clamp to a search-friendly length without cutting mid-word.
+    if (mb_strlen($desc) > 160) {
+        $desc = mb_substr($desc, 0, 157);
+        $space = mb_strrpos($desc, ' ');
+        if ($space && $space > 100) {
+            $desc = mb_substr($desc, 0, $space);
+        }
+        $desc = rtrim($desc) . '…';
+    }
+    echo '<meta name="description" content="' . esc_attr($desc) . "\" />\n";
+    echo '<meta property="og:description" content="' . esc_attr($desc) . "\" />\n";
+}, 1);
+
+// Robots meta — protect crawl budget on thin/duplicate archives
+add_action('wp_head', function() {
+    $noindex = false;
+
+    if (is_search() || is_author() || is_date() || is_paged()) {
+        $noindex = true;
+    }
+    // Attachment pages have no SEO value.
+    if (is_attachment()) {
+        $noindex = true;
+    }
+
+    echo '<meta name="robots" content="' . ($noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large') . "\" />\n";
+}, 1);
+
+// Favicon / site icon links (matches the Maloomati brand mark)
+add_action('wp_head', function() {
+    $base = get_stylesheet_directory_uri() . '/assets';
+    if (has_site_icon()) {
+        return; // WordPress already outputs icon links.
+    }
+    echo '<link rel="icon" type="image/svg+xml" href="' . esc_url($base . '/favicon.svg') . "\" />\n";
+    echo '<link rel="apple-touch-icon" href="' . esc_url($base . '/apple-touch-icon.png') . "\" />\n";
+    echo '<meta name="theme-color" content="#173F35" />' . "\n";
+}, 2);
+
 // REST API CORS for React frontend
 add_action('rest_api_init', function() {
     remove_filter('rest_pre_serve_request', 'rest_send_cors_headers');
@@ -179,12 +276,18 @@ add_filter('excerpt_more', function() {
 add_filter('robots_txt', function($output, $public) {
     $output  = "User-agent: *\n";
     $output .= "Allow: /\n";
+    $output .= "Allow: /wp-admin/admin-ajax.php\n";
     $output .= "Disallow: /wp-admin/\n";
     $output .= "Disallow: /wp-includes/\n";
     $output .= "Disallow: /wp-content/plugins/\n";
     $output .= "Disallow: /wp-json/wp/v2/users\n";
+    // Protect crawl budget: block search, filters, feeds and comment noise.
     $output .= "Disallow: /?s=\n";
-    $output .= "Disallow: /search/\n\n";
+    $output .= "Disallow: /search/\n";
+    $output .= "Disallow: /*?replytocom=\n";
+    $output .= "Disallow: /*/feed/\n";
+    $output .= "Disallow: /*/trackback/\n";
+    $output .= "Disallow: /*?attachment_id=\n\n";
     $output .= "# Sitemaps\n";
     $output .= "Sitemap: " . home_url('/wp-sitemap.xml') . "\n";
     return $output;

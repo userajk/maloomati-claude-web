@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#173F35"/>
-  <text x="32" y="46" text-anchor="middle" font-family="serif" font-size="32" font-weight="700" fill="#F7F4EC">م</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="معلوماتی">
+  <rect width="64" height="64" rx="14" fill="#173F35"/>
+  <text x="32" y="47" text-anchor="middle"
+        font-family="'Noto Nastaliq Urdu','Noto Naskh Arabic','Amiri',serif"
+        font-size="40" font-weight="700" fill="#F7F4EC">م</text>
 </svg>

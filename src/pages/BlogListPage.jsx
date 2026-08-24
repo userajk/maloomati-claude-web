@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { getPosts, getCategories, getFeaturedImage, getPostCategories, formatDate, estimateReadTime } from '../lib/wp-api'
 import Icon from '../components/Icon'
+import Seo from '../components/Seo'
 
 const placeholderPosts = [
   {
@@ -64,6 +65,10 @@ export default function BlogListPage() {
     getCategories().then((cats) => cats && setCategories(cats)).catch(() => {})
   }, [])
 
+  // Base listing is indexable; filtered/paginated views are kept out of the
+  // index (noindex, follow) so crawl budget stays on posts and page 1.
+  const isFiltered = Boolean(catFilter) || page > 1
+
   return (
     <section
       style={{
@@ -72,6 +77,12 @@ export default function BlogListPage() {
         padding: '3rem var(--spacing-margin-mobile)',
       }}
     >
+      <Seo
+        title="بلاگ — ڈیجیٹل اور فنی ہنر کے مضامین"
+        description="ڈیجیٹل اور فنی ہنر سے متعلق تازہ ترین مضامین، رہنمائی اور کیریئر ٹپس آسان اردو میں پڑھیں۔"
+        path="/blog"
+        robots={isFiltered ? 'noindex, follow' : 'index, follow'}
+      />
       <h1
         className="font-nastaliq"
         style={{
